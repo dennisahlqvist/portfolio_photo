@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400" role="img" aria-label="Map placeholder 01">
+  <defs>
+    <linearGradient id="sky-m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#18141c"/>
+      <stop offset="100%" stop-color="#282430"/>
+    </linearGradient>
+    <radialGradient id="glow-m1" cx="70%" cy="18%" r="45%">
+      <stop offset="0%" stop-color="#b0a0d0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#b0a0d0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1400" height="1400" fill="url(#sky-m1)"/>
+  <rect width="1400" height="1400" fill="url(#glow-m1)"/>
+  <rect x="0" y="588" width="1400" height="117" fill="#282430" opacity="0.55"/>
+  <rect x="0" y="704" width="1400" height="117" fill="#18141c" opacity="0.65"/>
+  <rect x="0" y="820" width="1400" height="117" fill="#282430" opacity="0.75"/>
+  <rect x="0" y="936" width="1400" height="117" fill="#18141c" opacity="0.55"/>
+  <rect x="0" y="1052" width="1400" height="117" fill="#282430" opacity="0.65"/>
+  <rect x="0" y="1168" width="1400" height="117" fill="#18141c" opacity="0.75"/>
+  <rect x="0" y="1284" width="1400" height="117" fill="#282430" opacity="0.55"/>
+  
+    <path d="M0 608 C 280 548, 489.99999999999994 638, 770.0000000000001 598 S 1190 558, 1400 612 L 1400 1400 L 0 1400 Z" fill="#282430"/>
+    <path d="M0 658 C 350 608, 700 678, 1050 628 S 1400 668, 1400 648 L 1400 1400 L 0 1400 Z" fill="#18141c" opacity="0.55"/>
+  
+  <line x1="0" y1="0" x2="0" y2="1400" stroke="#8878a0" stroke-opacity="0.18"/><line x1="0" y1="0" x2="1400" y2="0" stroke="#8878a0" stroke-opacity="0.18"/><line x1="116.66666666666667" y1="0" x2="116.66666666666667" y2="1400" stroke="#8878a0" stroke-opacity="0.18"/><line x1="0" y1="175" x2="1400" y2="175" stroke="#8878a0" stroke-opacity="0.18"/><line x1="233.33333333333334" y1="0" x2="233.33333333333334" y2="1400" stroke="#8878a0" stroke-opacity="0.18"/><line x1="0" y1="350" x2="1400" y2="350" stroke="#8878a0" stroke-opacity="0.18"/><line x1="350" y1="0" x2="350" y2="1400" stroke="#8878a0" stroke-opacity="0.18"/><line x1="0" y1="525" x2="1400" y2="525" stroke="#8878a0" stroke-opacity="0.18"/><line x1="466.6666666666667" y1="0" x2="466.6666666666667" y2="1400" stroke="#8878a0" stroke-opacity="0.18"/><line x1="0" y1="700" x2="1400" y2="700" stroke="#8878a0" stroke-opacity="0.18"/><line x1="583.3333333333334" y1="0" x2="583.3333333333334" y2="1400" stroke="#8878a0" stroke-opacity="0.18"/><line x1="0" y1="875" x2="1400" y2="875" stroke="#8878a0" stroke-opacity="0.18"/><line x1="700" y1="0" x2="700" y2="1400" stroke="#8878a0" stroke-opacity="0.18"/><line x1="0" y1="1050" x2="1400" y2="1050" stroke="#8878a0" stroke-opacity="0.18"/><line x1="816.6666666666667" y1="0" x2="816.6666666666667" y2="1400" stroke="#8878a0" stroke-opacity="0.18"/><line x1="0" y1="1225" x2="1400" y2="1225" stroke="#8878a0" stroke-opacity="0.18"/><line x1="933.3333333333334" y1="0" x2="933.3333333333334" y2="1400" stroke="#8878a0" stroke-opacity="0.18"/><line x1="0" y1="1400" x2="1400" y2="1400" stroke="#8878a0" stroke-opacity="0.18"/><line x1="1050" y1="0" x2="1050" y2="1400" stroke="#8878a0" stroke-opacity="0.18"/><line x1="0" y1="1575" x2="1400" y2="1575" stroke="#8878a0" stroke-opacity="0.18"/><line x1="1166.6666666666667" y1="0" x2="1166.6666666666667" y2="1400" stroke="#8878a0" stroke-opacity="0.18"/><line x1="0" y1="1750" x2="1400" y2="1750" stroke="#8878a0" stroke-opacity="0.18"/><line x1="1283.3333333333335" y1="0" x2="1283.3333333333335" y2="1400" stroke="#8878a0" stroke-opacity="0.18"/><line x1="0" y1="1925" x2="1400" y2="1925" stroke="#8878a0" stroke-opacity="0.18"/>
+  
+  <rect x="24" y="24" width="1352" height="1352" fill="none" stroke="#b0a0d0" stroke-opacity="0.35" stroke-dasharray="10 8"/>
+  <g transform="rotate(-18 700 700)">
+    <text x="700" y="700" text-anchor="middle" fill="#b0a0d0" fill-opacity="0.28" font-family="Georgia, serif" font-size="156" letter-spacing="8">PLACEHOLDER</text>
+  </g>
+  <rect x="0" y="1328" width="1400" height="72" fill="#0c0d0f" fill-opacity="0.72"/>
+  <text x="32" y="1360" fill="#ece8e1" font-family="system-ui, sans-serif" font-size="22">Map placeholder 01</text>
+  <text x="32" y="1384" fill="#8878a0" font-family="system-ui, sans-serif" font-size="14">Generated placeholder — not a photograph</text>
+</svg>

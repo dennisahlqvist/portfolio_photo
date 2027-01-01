@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="Hero placeholder">
+  <defs>
+    <linearGradient id="sky-hero" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2430"/>
+      <stop offset="100%" stop-color="#243044"/>
+    </linearGradient>
+    <radialGradient id="glow-hero" cx="70%" cy="18%" r="45%">
+      <stop offset="0%" stop-color="#c4a574" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#c4a574" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky-hero)"/>
+  <rect width="1920" height="1080" fill="url(#glow-hero)"/>
+  <rect x="0" y="454" width="1920" height="90.42857142857143" fill="#243044" opacity="0.55"/>
+  <rect x="0" y="543.4285714285714" width="1920" height="90.42857142857143" fill="#1a2430" opacity="0.65"/>
+  <rect x="0" y="632.8571428571429" width="1920" height="90.42857142857143" fill="#243044" opacity="0.75"/>
+  <rect x="0" y="722.2857142857142" width="1920" height="90.42857142857143" fill="#1a2430" opacity="0.55"/>
+  <rect x="0" y="811.7142857142858" width="1920" height="90.42857142857143" fill="#243044" opacity="0.65"/>
+  <rect x="0" y="901.1428571428571" width="1920" height="90.42857142857143" fill="#1a2430" opacity="0.75"/>
+  <rect x="0" y="990.5714285714286" width="1920" height="90.42857142857143" fill="#243044" opacity="0.55"/>
+  
+    <path d="M0 474 C 384 414, 672 504, 1056 464 S 1632 424, 1920 478 L 1920 1080 L 0 1080 Z" fill="#243044"/>
+    <path d="M0 524 C 480 474, 960 544, 1440 494 S 1920 534, 1920 514 L 1920 1080 L 0 1080 Z" fill="#1a2430" opacity="0.55"/>
+  
+  
+  
+  <rect x="24" y="24" width="1872" height="1032" fill="none" stroke="#c4a574" stroke-opacity="0.35" stroke-dasharray="10 8"/>
+  <g transform="rotate(-18 960 540)">
+    <text x="960" y="540" text-anchor="middle" fill="#c4a574" fill-opacity="0.28" font-family="Georgia, serif" font-size="213" letter-spacing="8">PLACEHOLDER</text>
+  </g>
+  <rect x="0" y="1008" width="1920" height="72" fill="#0c0d0f" fill-opacity="0.72"/>
+  <text x="32" y="1040" fill="#ece8e1" font-family="system-ui, sans-serif" font-size="22">Hero placeholder</text>
+  <text x="32" y="1064" fill="#8aa0b8" font-family="system-ui, sans-serif" font-size="14">Generated placeholder — not a photograph</text>
+</svg>
