@@ -325,6 +325,8 @@ h3 {
   position: relative;
   display: block;
   width: 100%;
+  text-decoration: none;
+  color: inherit;
   padding: 0;
   border: 0;
   background: var(--surface);
@@ -640,7 +642,7 @@ h3 {
 
 .pano-card img {
   width: 100%;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
 }
 
@@ -649,6 +651,22 @@ h3 {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.85rem 1rem;
+}
+
+.pano-date,
+.pano-link-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.pano-link-label {
+  padding: 0 1rem 0.9rem;
+  color: var(--accent);
+}
+
+a.pano-card {
+  text-decoration: none;
 }
 
 .panorama-dialog {

@@ -7,16 +7,38 @@ function pannellumApi() {
   return window.pannellum
 }
 
+function equirectangularSrc(panorama) {
+  if (panorama.url) return panorama.url
+  if (panorama.file) return panoramaUrl(panorama.file)
+  throw new Error('No panorama image is configured')
+}
+
 async function buildConfig(panorama) {
   if (panorama.type === 'equirectangular') {
     return {
       type: 'equirectangular',
-      panorama: panoramaUrl(panorama.file),
+      panorama: equirectangularSrc(panorama),
       autoLoad: true,
       showControls: true,
       compass: true,
+      crossOrigin: 'anonymous',
       haov: panorama.haov ?? 360,
       vaov: panorama.vaov ?? 180,
+      title: panorama.title,
+    }
+  }
+
+  if (panorama.type === 'cubemap') {
+    if (!Array.isArray(panorama.cubeMap) || panorama.cubeMap.length !== 6) {
+      throw new Error('Cubemap panoramas need six face URLs')
+    }
+    return {
+      type: 'cubemap',
+      cubeMap: panorama.cubeMap,
+      autoLoad: true,
+      showControls: true,
+      compass: true,
+      crossOrigin: 'anonymous',
       title: panorama.title,
     }
   }
@@ -90,7 +112,14 @@ export default function PanoramaViewer({ panorama }) {
       />
       {error ? (
         <p className="viewer-error" role="alert">
-          {error}. Check that the panorama files are in place.
+          {error}.{' '}
+          {panorama.skyPixelUrl ? (
+            <a href={panorama.skyPixelUrl} rel="noreferrer">
+              View 360° on SkyPixel
+            </a>
+          ) : (
+            'Check that the panorama files are in place.'
+          )}
         </p>
       ) : null}
     </div>

@@ -14,6 +14,12 @@ const contacts = [
     note: 'Professional profile and messages',
   },
   {
+    label: 'SkyPixel',
+    href: site.links.skypixel,
+    detail: 'djiuser-twfcuhqtj7lw',
+    note: 'Drone photos and 360° panoramas',
+  },
+  {
     label: 'GitHub',
     href: site.links.github,
     detail: 'dennisahlqvist',
