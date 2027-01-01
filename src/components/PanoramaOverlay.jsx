@@ -61,8 +61,16 @@ export default function PanoramaOverlay({ panoramas, index, onClose, onPrev, onN
         </div>
         <PanoramaViewer panorama={panorama} />
         <p className="panorama-meta">
-          {panorama.type === 'multires' ? 'Multires tileset' : 'Equirectangular image'} ·{' '}
-          {index + 1} of {panoramas.length}. Drag to look around. Escape closes the viewer.
+          {panorama.originalTitle} · {panorama.dateLabel} · {index + 1} of {panoramas.length}.
+          Drag to look around. Escape closes the viewer.
+          {panorama.skyPixelUrl ? (
+            <>
+              {' '}
+              <a href={panorama.skyPixelUrl} rel="noreferrer">
+                View on SkyPixel
+              </a>
+            </>
+          ) : null}
         </p>
       </div>
     </div>

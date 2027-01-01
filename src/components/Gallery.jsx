@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { categories, photos } from '../data/photos.js'
-import { panoramas } from '../data/panoramas.js'
+import { canViewPanorama, panoramas } from '../data/panoramas.js'
 import { panoramaUrl, photoUrl } from '../utils/photoUrl.js'
 import Lightbox from './Lightbox.jsx'
 
@@ -18,8 +18,9 @@ function galleryItems() {
     title: panorama.title,
     category: 'Panoramas',
     alt: panorama.alt,
-    layout: 'wide',
     panoramaId: panorama.id,
+    viewable: canViewPanorama(panorama),
+    skyPixelUrl: panorama.skyPixelUrl,
     src: panoramaUrl(panorama.preview || panorama.file),
   }))
   return [...stills, ...panoItems]
@@ -39,7 +40,13 @@ export default function Gallery({ onOpenPanorama }) {
 
   function openAt(item) {
     if (item.kind === 'panorama') {
-      const index = panoramas.findIndex((panorama) => panorama.id === item.panoramaId)
+      if (!item.viewable) {
+        if (item.skyPixelUrl) window.open(item.skyPixelUrl, '_blank', 'noopener,noreferrer')
+        return
+      }
+      const index = panoramas
+        .filter(canViewPanorama)
+        .findIndex((panorama) => panorama.id === item.panoramaId)
       if (index >= 0) onOpenPanorama(index)
       return
     }
@@ -65,8 +72,8 @@ export default function Gallery({ onOpenPanorama }) {
         <p className="eyebrow">Gallery</p>
         <h2 id="work-heading">Selected work</h2>
         <p className="section-lead">
-          Placeholder images stand in until original photographs are added. Filter by
-          category, then open a still image full size or a panorama in the 360 viewer.
+          Filter by category, then open a still image full size or a panorama in the 360
+          viewer.
         </p>
       </div>
 
@@ -96,22 +103,37 @@ export default function Gallery({ onOpenPanorama }) {
               key={`${item.kind}-${item.file}`}
               className={`gallery-item layout-${item.layout || 'default'}`}
             >
-              <button
-                type="button"
-                className="gallery-open"
-                onClick={() => openAt(item)}
-                aria-label={
-                  item.kind === 'panorama'
-                    ? `Open ${item.title} in the panorama viewer`
-                    : `View ${item.title} full size`
-                }
-              >
-                <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
-                <span className="gallery-caption">
-                  <span className="gallery-title">{item.title}</span>
-                  <span className="gallery-category">{item.category}</span>
-                </span>
-              </button>
+              {item.kind === 'panorama' && !item.viewable ? (
+                <a
+                  className="gallery-open"
+                  href={item.skyPixelUrl}
+                  rel="noreferrer"
+                  aria-label={`View 360° on SkyPixel: ${item.title}`}
+                >
+                  <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+                  <span className="gallery-caption">
+                    <span className="gallery-title">{item.title}</span>
+                    <span className="gallery-category">View 360° on SkyPixel</span>
+                  </span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="gallery-open"
+                  onClick={() => openAt(item)}
+                  aria-label={
+                    item.kind === 'panorama'
+                      ? `Open ${item.title} in the panorama viewer`
+                      : `View ${item.title} full size`
+                  }
+                >
+                  <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+                  <span className="gallery-caption">
+                    <span className="gallery-title">{item.title}</span>
+                    <span className="gallery-category">{item.category}</span>
+                  </span>
+                </button>
+              )}
             </li>
           ))}
         </ul>

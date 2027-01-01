@@ -54,10 +54,16 @@ If the files are on another origin, enable CORS on that bucket so the browser ca
 
 ## Panoramas
 
-The Panoramas section uses [Pannellum](https://pannellum.org/). Each entry in `src/data/panoramas.js` is one of:
+The Panoramas section uses [Pannellum](https://pannellum.org/). Do not commit full 360° files to this repository. Keep only small thumbnails in `public/panoramas/`, each under about 300 KB.
 
-- `type: 'equirectangular'` — one 2:1 JPG or PNG in `public/panoramas/`
-- `type: 'multires'` — a folder in `public/panoramas/` that contains `config.json` and the tile tree from Pannellum’s `generate.py`
+The current entries use `type: 'link'`. SkyPixel’s public cube-face URLs load without an `Origin` header, but they return 403 when a browser sends a cross-origin `Origin` header, which Pannellum’s WebGL viewer does. Each card therefore shows a local thumbnail and opens the original panorama on SkyPixel.
+
+Each entry in `src/data/panoramas.js` can also be:
+
+- `type: 'equirectangular'` — a 2:1 image referenced by `file` (served through `ASSET_BASE_URL`) or by an absolute `url`
+- `type: 'multires'` — a folder with `config.json` and tiles from Pannellum’s `generate.py`, again served through `ASSET_BASE_URL`
+
+When the full files move to Cloudflare R2, put them in the same `panoramas/` layout and set `ASSET_BASE_URL`. Thumbnails can stay in the repo.
 
 ### Make a multires tileset from a Hugin panorama
 

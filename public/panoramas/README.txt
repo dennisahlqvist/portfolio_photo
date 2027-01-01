@@ -1,9 +1,10 @@
-Panorama files for the 360 viewer.
+Panorama thumbnails for the gallery and Panoramas section.
 
-- Equirectangular: put a 2:1 JPG or PNG here and add an entry in src/data/panoramas.js
-  with type "equirectangular".
-- Multires: run Pannellum's generate.py on a Hugin equirectangular export, copy the
-  output folder here (it must contain config.json), and add an entry with type "multires".
+Keep files here small, under about 300 KB. Do not commit full 360° panoramas
+or cube-face sets to this repository.
 
-The current files are generated placeholders, not photographs.
-See the project README for the exact commands.
+The current panorama cards link to the original SkyPixel pages, because those
+cube-face URLs cannot be loaded cross-origin by the viewer. Later, full
+equirectangular files or multires tiles can be hosted on Cloudflare R2 and
+referenced through ASSET_BASE_URL in src/config.js.
+See the project README.

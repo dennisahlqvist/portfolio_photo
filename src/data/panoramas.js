@@ -1,37 +1,124 @@
 /**
  * Panorama catalogue.
  *
+ * type: 'link'
+ *   - card opens the SkyPixel page. Used when the full 360 image cannot be
+ *     loaded cross-origin by the viewer.
  * type: 'equirectangular'
- *   - file: single image in public/panoramas/ (JPG or PNG, 2:1 for a full 360)
- *
+ *   - file: image in public/panoramas/, served through ASSET_BASE_URL
+ *   - url: optional absolute image URL, used instead of file
  * type: 'multires'
- *   - path: folder in public/panoramas/ that contains config.json and tiles
- *     produced by Pannellum's utils/multires/generate.py
+ *   - path: folder with config.json and tiles from generate.py
  *
- * preview: optional thumbnail filename in public/panoramas/
- * gallery: set false to hide the entry from the photo gallery
+ * preview: thumbnail filename in public/panoramas/ (keep under about 300 KB)
+ * Full panorama files should stay off GitHub. Host them later via ASSET_BASE_URL.
  */
 export const panoramas = [
   {
-    id: 'placeholder-equirect',
-    title: 'Placeholder — equirectangular panorama',
-    type: 'equirectangular',
-    file: 'placeholder-equirect.jpg',
-    preview: 'placeholder-equirect-preview.jpg',
-    alt: 'Placeholder equirectangular panorama. Replace with your own 360 image.',
-    haov: 360,
-    vaov: 180,
+    id: "tall-ships-races-mariehamn-2024-07-24",
+    title: "Tall Ships Races, Mariehamn, July 2024",
+    originalTitle: "Tall Ships Races Mariehamn 2024-07-24",
+    date: "2024-07-24",
+    dateLabel: "24 July 2024",
+    type: 'link',
+    preview: "tall-ships-races-mariehamn-2024-07-24.jpg",
+    alt: "Little-planet preview of the 360° panorama Tall Ships Races, Mariehamn, July 2024.",
+    skyPixelUrl: "https://www.skypixel.com/photo360s/tall-ships-races-mariehamn-2024-07-24",
   },
   {
-    id: 'placeholder-multires',
-    title: 'Placeholder — multires panorama',
-    type: 'multires',
-    path: 'placeholder-multires',
-    preview: 'placeholder-multires-preview.jpg',
-    alt: 'Placeholder multiresolution panorama tileset. Replace with your own Hugin panorama.',
+    id: "2024-05-27-notvikstornet",
+    title: "Notvikstornet, May 2024",
+    originalTitle: "2024-05-27 Notvikstornet",
+    date: "2024-05-27",
+    dateLabel: "27 May 2024",
+    type: 'link',
+    preview: "2024-05-27-notvikstornet.jpg",
+    alt: "Little-planet preview of the 360° panorama Notvikstornet, May 2024.",
+    skyPixelUrl: "https://www.skypixel.com/photo360s/2024-05-27-notvikstornet",
+  },
+  {
+    id: "2024-05-27-notvikstornet-inside",
+    title: "Notvikstornet inside, May 2024",
+    originalTitle: "2024-05-27 Notvikstornet Inside",
+    date: "2024-05-27",
+    dateLabel: "27 May 2024",
+    type: 'link',
+    preview: "2024-05-27-notvikstornet-inside.jpg",
+    alt: "Little-planet preview of the 360° panorama Notvikstornet inside, May 2024.",
+    skyPixelUrl: "https://www.skypixel.com/photo360s/2024-05-27-notvikstornet-inside",
+  },
+  {
+    id: "f-rjsundet-sunset",
+    title: "Färjsundet sunset, May 2024",
+    originalTitle: "Färjsundet Sunset",
+    date: "2024-05-13",
+    dateLabel: "Uploaded 13 May 2024",
+    type: 'link',
+    preview: "f-rjsundet-sunset.jpg",
+    alt: "Little-planet preview of the 360° panorama Färjsundet sunset, May 2024.",
+    skyPixelUrl: "https://www.skypixel.com/photo360s/f-rjsundet-sunset",
+  },
+  {
+    id: "2024-05-07-batnabben-soluppgang",
+    title: "Batnabben sunrise, May 2024",
+    originalTitle: "2024-05-07 Batnabben Soluppgang",
+    date: "2024-05-07",
+    dateLabel: "7 May 2024",
+    type: 'link',
+    preview: "2024-05-07-batnabben-soluppgang.jpg",
+    alt: "Little-planet preview of the 360° panorama Batnabben sunrise, May 2024.",
+    skyPixelUrl: "https://www.skypixel.com/photo360s/2024-05-07-batnabben-soluppgang",
+  },
+  {
+    id: "pano-0001-pano-0033-2cb3bfac-6140-4f5e-a1f7-9ccf88eaf7c2",
+    title: "Pano 0001–0033, April 2024",
+    originalTitle: "PANO_0001 - PANO_0033",
+    date: "2024-04-28",
+    dateLabel: "Uploaded 28 April 2024",
+    type: 'link',
+    preview: "pano-0001-pano-0033-2cb3bfac-6140-4f5e-a1f7-9ccf88eaf7c2.jpg",
+    alt: "Little-planet preview of the 360° panorama Pano 0001–0033, April 2024.",
+    skyPixelUrl: "https://www.skypixel.com/photo360s/pano-0001-pano-0033-2cb3bfac-6140-4f5e-a1f7-9ccf88eaf7c2",
+  },
+  {
+    id: "pano-0001-pano-0033-2-1",
+    title: "Pano 0001–0033 (2), February 2024",
+    originalTitle: "PANO_0001 - PANO_0033_2_1",
+    date: "2024-02-06",
+    dateLabel: "Uploaded 6 February 2024",
+    type: 'link',
+    preview: "pano-0001-pano-0033-2-1.jpg",
+    alt: "Little-planet preview of the 360° panorama Pano 0001–0033 (2), February 2024.",
+    skyPixelUrl: "https://www.skypixel.com/photo360s/pano-0001-pano-0033-2-1",
+  },
+  {
+    id: "jan-karlsg-rden-january-2024",
+    title: "Jan Karlsgården, January 2024",
+    originalTitle: "Jan Karlsgården January 2024",
+    date: "2024-01",
+    dateLabel: "January 2024",
+    type: 'link',
+    preview: "jan-karlsg-rden-january-2024.jpg",
+    alt: "Little-planet preview of the 360° panorama Jan Karlsgården, January 2024.",
+    skyPixelUrl: "https://www.skypixel.com/photo360s/jan-karlsg-rden-january-2024",
+  },
+  {
+    id: "15000x7500-test-pano",
+    title: "Mariehamn East Harbor, January 2024",
+    originalTitle: "Mariehamn East Harbor January 2024",
+    date: "2024-01",
+    dateLabel: "January 2024",
+    type: 'link',
+    preview: "15000x7500-test-pano.jpg",
+    alt: "Little-planet preview of the 360° panorama Mariehamn East Harbor, January 2024.",
+    skyPixelUrl: "https://www.skypixel.com/photo360s/15000x7500-test-pano",
   },
 ]
 
 export function getPanorama(id) {
   return panoramas.find((panorama) => panorama.id === id) || null
+}
+
+export function canViewPanorama(panorama) {
+  return panorama.type === 'cubemap' || panorama.type === 'equirectangular' || panorama.type === 'multires'
 }

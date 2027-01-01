@@ -8,7 +8,9 @@ import Maps from './components/Maps.jsx'
 import About from './components/About.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
-import { panoramas } from './data/panoramas.js'
+import { canViewPanorama, panoramas } from './data/panoramas.js'
+
+const viewablePanoramas = panoramas.filter(canViewPanorama)
 
 export default function App() {
   const [panoramaIndex, setPanoramaIndex] = useState(null)
@@ -22,11 +24,11 @@ export default function App() {
   }
 
   function showPrevPanorama() {
-    setPanoramaIndex((current) => (current === 0 ? panoramas.length - 1 : current - 1))
+    setPanoramaIndex((current) => (current === 0 ? viewablePanoramas.length - 1 : current - 1))
   }
 
   function showNextPanorama() {
-    setPanoramaIndex((current) => (current === panoramas.length - 1 ? 0 : current + 1))
+    setPanoramaIndex((current) => (current === viewablePanoramas.length - 1 ? 0 : current + 1))
   }
 
   return (
@@ -43,7 +45,7 @@ export default function App() {
       <Footer />
       {panoramaIndex !== null ? (
         <PanoramaOverlay
-          panoramas={panoramas}
+          panoramas={viewablePanoramas}
           index={panoramaIndex}
           onClose={closePanorama}
           onPrev={showPrevPanorama}
