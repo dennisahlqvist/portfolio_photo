@@ -1,9 +1,13 @@
 import { useEffect, useRef } from 'react'
+import { useLanguage } from '../i18n/LanguageContext.jsx'
+import { formatPanoramaDate, localizedField } from '../i18n/translations.js'
 import PanoramaViewer from './PanoramaViewer.jsx'
 
 export default function PanoramaOverlay({ panoramas, index, onClose, onPrev, onNext }) {
   const closeRef = useRef(null)
   const panorama = panoramas[index]
+  const { lang, t } = useLanguage()
+  const title = localizedField(panorama, 'title', lang)
 
   useEffect(() => {
     const previouslyFocused = document.activeElement
@@ -39,35 +43,35 @@ export default function PanoramaOverlay({ panoramas, index, onClose, onPrev, onN
       >
         <div className="lightbox-toolbar">
           <p id="panorama-title" className="lightbox-title">
-            {panorama.title}
+            {title}
           </p>
           <div className="panorama-toolbar-actions">
-            <button type="button" className="icon-button" onClick={onPrev} aria-label="Previous panorama">
-              Previous
+            <button type="button" className="icon-button" onClick={onPrev} aria-label={t('previousPanorama')}>
+              {t('previous')}
             </button>
-            <button type="button" className="icon-button" onClick={onNext} aria-label="Next panorama">
-              Next
+            <button type="button" className="icon-button" onClick={onNext} aria-label={t('nextPanorama')}>
+              {t('next')}
             </button>
             <button
               ref={closeRef}
               type="button"
               className="icon-button"
               onClick={onClose}
-              aria-label="Close panorama viewer"
+              aria-label={t('closePanoramaViewer')}
             >
-              Close
+              {t('close')}
             </button>
           </div>
         </div>
         <PanoramaViewer panorama={panorama} />
         <p className="panorama-meta">
-          {panorama.originalTitle} · {panorama.dateLabel} · {index + 1} of {panoramas.length}.
-          Drag to look around. Escape closes the viewer.
+          {panorama.originalTitle} · {formatPanoramaDate(panorama, lang)} · {index + 1}/{panoramas.length}.
+          {t('panoramaHint')}
           {panorama.skyPixelUrl ? (
             <>
               {' '}
               <a href={panorama.skyPixelUrl} rel="noreferrer">
-                View on SkyPixel
+                {t('viewOnSkyPixel')}
               </a>
             </>
           ) : null}

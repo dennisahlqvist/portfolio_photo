@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react'
+import { useLanguage } from '../i18n/LanguageContext.jsx'
+import { categoryLabel } from '../i18n/translations.js'
 import { photoUrl } from '../utils/photoUrl.js'
 
 export default function Lightbox({ photos, index, onClose, onPrev, onNext }) {
   const dialogRef = useRef(null)
   const closeRef = useRef(null)
   const photo = photos[index]
+  const { lang, t } = useLanguage()
 
   useEffect(() => {
     const previouslyFocused = document.activeElement
@@ -75,9 +78,9 @@ export default function Lightbox({ photos, index, onClose, onPrev, onNext }) {
             type="button"
             className="icon-button"
             onClick={onClose}
-            aria-label="Close image viewer"
+            aria-label={t('closeImageViewer')}
           >
-            Close
+            {t('close')}
           </button>
         </div>
 
@@ -86,24 +89,24 @@ export default function Lightbox({ photos, index, onClose, onPrev, onNext }) {
             type="button"
             className="icon-button lightbox-nav"
             onClick={onPrev}
-            aria-label="Previous image"
+            aria-label={t('previousImage')}
           >
-            Previous
+            {t('previous')}
           </button>
           <figure className="lightbox-figure">
             <img src={photoUrl(photo.file)} alt={photo.alt} />
             <figcaption id="lightbox-meta">
-              {photo.category} · {index + 1} of {photos.length}
-              <span className="lightbox-hint"> Use arrow keys to browse, Escape to close.</span>
+              {categoryLabel(photo.category, lang)} · {index + 1}/{photos.length}
+              <span className="lightbox-hint"> {t('lightboxHint')}</span>
             </figcaption>
           </figure>
           <button
             type="button"
             className="icon-button lightbox-nav"
             onClick={onNext}
-            aria-label="Next image"
+            aria-label={t('nextImage')}
           >
-            Next
+            {t('next')}
           </button>
         </div>
       </div>

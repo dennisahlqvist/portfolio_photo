@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { MapContainer, TileLayer, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
+import { useLanguage } from '../i18n/LanguageContext.jsx'
+import { localizedField } from '../i18n/translations.js'
 import { orthophotoUrl } from '../utils/photoUrl.js'
 
 function FitBounds({ bounds }) {
@@ -14,6 +16,9 @@ function FitBounds({ bounds }) {
 export default function OrthoMap({ layer }) {
   const [opacity, setOpacity] = useState(layer.opacity ?? 0.8)
   const [missingTiles, setMissingTiles] = useState(false)
+  const { lang, t } = useLanguage()
+  const title = localizedField(layer, 'title', lang)
+  const attribution = localizedField(layer, 'attribution', lang) || layer.attribution
 
   const tileUrl = useMemo(
     () => `${orthophotoUrl(layer.tiles)}/{z}/{x}/{y}.png`,
@@ -29,7 +34,7 @@ export default function OrthoMap({ layer }) {
     <div className="ortho-map-block">
       <div className="ortho-toolbar">
         <label className="opacity-control" htmlFor={`opacity-${layer.id}`}>
-          Overlay opacity
+          {t('overlayOpacity')}
           <input
             id={`opacity-${layer.id}`}
             type="range"
@@ -48,7 +53,7 @@ export default function OrthoMap({ layer }) {
         center={layer.center}
         zoom={layer.zoom}
         scrollWheelZoom={false}
-        aria-label={`Map showing ${layer.title}`}
+        aria-label={t('mapShowing', { title })}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -61,7 +66,7 @@ export default function OrthoMap({ layer }) {
           maxZoom={layer.maxZoom}
           tms={layer.scheme === 'tms'}
           bounds={layer.bounds}
-          attribution={layer.attribution}
+          attribution={attribution}
           eventHandlers={{
             tileerror: () => setMissingTiles(true),
           }}
@@ -71,9 +76,7 @@ export default function OrthoMap({ layer }) {
 
       {missingTiles ? (
         <p className="map-fallback" role="status">
-          Some orthophoto tiles could not be loaded. The OpenStreetMap base layer is still
-          shown. Add tiles under <code>public/orthophotos/{layer.tiles}/</code> or point
-          <code> ASSET_BASE_URL</code> at the host that serves them.
+          {t('mapFallback', { name: layer.tiles })}
         </p>
       ) : null}
     </div>

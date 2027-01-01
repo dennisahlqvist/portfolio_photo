@@ -1,23 +1,27 @@
 import { useMemo, useState } from 'react'
 import { categories, photos } from '../data/photos.js'
 import { canViewPanorama, panoramas } from '../data/panoramas.js'
+import { useLanguage } from '../i18n/LanguageContext.jsx'
+import { categoryLabel, localizedField } from '../i18n/translations.js'
 import { panoramaUrl, photoUrl } from '../utils/photoUrl.js'
 import Lightbox from './Lightbox.jsx'
 
 const filters = ['All', ...categories]
 
-function galleryItems() {
+function galleryItems(lang) {
   const stills = photos.map((photo) => ({
     ...photo,
     kind: 'photo',
+    title: localizedField(photo, 'title', lang),
+    alt: localizedField(photo, 'alt', lang) || photo.alt,
     src: photoUrl(photo.file),
   }))
   const panoItems = panoramas.map((panorama) => ({
     kind: 'panorama',
     file: panorama.preview || panorama.file || panorama.id,
-    title: panorama.title,
+    title: localizedField(panorama, 'title', lang),
     category: 'Panoramas',
-    alt: panorama.alt,
+    alt: localizedField(panorama, 'alt', lang) || panorama.alt,
     panoramaId: panorama.id,
     viewable: canViewPanorama(panorama),
     skyPixelUrl: panorama.skyPixelUrl,
@@ -27,9 +31,10 @@ function galleryItems() {
 }
 
 export default function Gallery({ onOpenPanorama }) {
+  const { lang, t } = useLanguage()
   const [active, setActive] = useState('All')
   const [lightboxIndex, setLightboxIndex] = useState(null)
-  const items = useMemo(() => galleryItems(), [])
+  const items = useMemo(() => galleryItems(lang), [lang])
 
   const visible = useMemo(
     () => (active === 'All' ? items : items.filter((item) => item.category === active)),
@@ -69,15 +74,12 @@ export default function Gallery({ onOpenPanorama }) {
   return (
     <section className="section" id="work" aria-labelledby="work-heading">
       <div className="section-heading">
-        <p className="eyebrow">Gallery</p>
-        <h2 id="work-heading">Selected work</h2>
-        <p className="section-lead">
-          Filter by category, then open a still image full size or a panorama in the 360
-          viewer.
-        </p>
+        <p className="eyebrow">{t('galleryEyebrow')}</p>
+        <h2 id="work-heading">{t('galleryTitle')}</h2>
+        <p className="section-lead">{t('galleryLead')}</p>
       </div>
 
-      <div className="filters" role="group" aria-label="Filter gallery by category">
+      <div className="filters" role="group" aria-label={t('filterGallery')}>
         {filters.map((filter) => (
           <button
             key={filter}
@@ -89,13 +91,13 @@ export default function Gallery({ onOpenPanorama }) {
               setLightboxIndex(null)
             }}
           >
-            {filter}
+            {categoryLabel(filter, lang)}
           </button>
         ))}
       </div>
 
       {visible.length === 0 ? (
-        <p className="empty-state">No photographs in this category yet.</p>
+        <p className="empty-state">{t('galleryEmpty')}</p>
       ) : (
         <ul className="gallery-grid">
           {visible.map((item) => (
@@ -108,12 +110,12 @@ export default function Gallery({ onOpenPanorama }) {
                   className="gallery-open"
                   href={item.skyPixelUrl}
                   rel="noreferrer"
-                  aria-label={`View 360° on SkyPixel: ${item.title}`}
+                  aria-label={t('viewSkyPixelNamed', { title: item.title })}
                 >
                   <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
                   <span className="gallery-caption">
                     <span className="gallery-title">{item.title}</span>
-                    <span className="gallery-category gallery-sky-link">View 360° on SkyPixel</span>
+                    <span className="gallery-category gallery-sky-link">{t('viewSkyPixel')}</span>
                   </span>
                 </a>
               ) : (
@@ -123,14 +125,14 @@ export default function Gallery({ onOpenPanorama }) {
                   onClick={() => openAt(item)}
                   aria-label={
                     item.kind === 'panorama'
-                      ? `Open ${item.title} in the panorama viewer`
-                      : `View ${item.title} full size`
+                      ? t('openPanorama', { title: item.title })
+                      : t('viewFullSize', { title: item.title })
                   }
                 >
                   <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
                   <span className="gallery-caption">
                     <span className="gallery-title">{item.title}</span>
-                    <span className="gallery-category">{item.category}</span>
+                    <span className="gallery-category">{categoryLabel(item.category, lang)}</span>
                   </span>
                 </button>
               )}

@@ -11,6 +11,7 @@ export const orthophotos = [
   {
     id: 'placeholder-ortho',
     title: 'Placeholder orthophoto',
+    title_sv: 'Platshållare för ortofoto',
     tiles: 'placeholder-ortho',
     scheme: 'xyz',
     minZoom: 13,
@@ -23,5 +24,6 @@ export const orthophotos = [
     center: [60.101, 19.94],
     zoom: 14,
     attribution: 'Placeholder overlay — not a survey product',
+    attribution_sv: 'Platshållaröverlagring — inte en kartläggning',
   },
 ]

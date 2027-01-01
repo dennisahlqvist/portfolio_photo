@@ -10,6 +10,18 @@
     />
     <meta name="theme-color" content="#0c0d0f" />
     <title>Dennis Ahlqvist — Aerial photography</title>
+    <script>
+      try {
+        var saved = localStorage.getItem('dennis-portfolio-lang')
+        var lang =
+          saved === 'sv' || saved === 'en'
+            ? saved
+            : (navigator.language || '').toLowerCase().indexOf('sv') === 0
+              ? 'sv'
+              : 'en'
+        document.documentElement.lang = lang
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

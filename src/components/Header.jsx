@@ -1,18 +1,20 @@
 import { site } from '../data/site.js'
-
-const nav = [
-  { href: '#work', label: 'Work' },
-  { href: '#panoramas', label: 'Panoramas' },
-  { href: '#maps', label: 'Maps' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
-]
+import { useLanguage } from '../i18n/LanguageContext.jsx'
 
 export default function Header() {
+  const { lang, setLang, t } = useLanguage()
+  const nav = [
+    { href: '#work', label: t('navWork') },
+    { href: '#panoramas', label: t('navPanoramas') },
+    { href: '#maps', label: t('navMaps') },
+    { href: '#about', label: t('navAbout') },
+    { href: '#contact', label: t('navContact') },
+  ]
+
   return (
     <header className="site-header">
       <a className="skip-link" href="#main">
-        Skip to content
+        {t('skip')}
       </a>
       <div className="header-inner">
         <a className="brand" href="#top">
@@ -21,13 +23,33 @@ export default function Header() {
           </span>
           <span className="brand-name">{site.name}</span>
         </a>
-        <nav className="site-nav" aria-label="Primary">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        <div className="header-tools">
+          <nav className="site-nav" aria-label={t('navLabel')}>
+            {nav.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <div className="lang-switch" role="group" aria-label={t('language')}>
+            <button
+              type="button"
+              className={lang === 'sv' ? 'lang-button is-active' : 'lang-button'}
+              aria-pressed={lang === 'sv'}
+              onClick={() => setLang('sv')}
+            >
+              SV
+            </button>
+            <button
+              type="button"
+              className={lang === 'en' ? 'lang-button is-active' : 'lang-button'}
+              aria-pressed={lang === 'en'}
+              onClick={() => setLang('en')}
+            >
+              EN
+            </button>
+          </div>
+        </div>
       </div>
     </header>
   )
