@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-label="Aerial placeholder 02">
+  <defs>
+    <linearGradient id="sky-a2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141c1c"/>
+      <stop offset="100%" stop-color="#1e2c2a"/>
+    </linearGradient>
+    <radialGradient id="glow-a2" cx="70%" cy="18%" r="45%">
+      <stop offset="0%" stop-color="#b8c4a0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#b8c4a0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#sky-a2)"/>
+  <rect width="1200" height="1500" fill="url(#glow-a2)"/>
+  <rect x="0" y="630" width="1200" height="125.28571428571429" fill="#1e2c2a" opacity="0.55"/>
+  <rect x="0" y="754.2857142857143" width="1200" height="125.28571428571429" fill="#141c1c" opacity="0.65"/>
+  <rect x="0" y="878.5714285714286" width="1200" height="125.28571428571429" fill="#1e2c2a" opacity="0.75"/>
+  <rect x="0" y="1002.8571428571429" width="1200" height="125.28571428571429" fill="#141c1c" opacity="0.55"/>
+  <rect x="0" y="1127.142857142857" width="1200" height="125.28571428571429" fill="#1e2c2a" opacity="0.65"/>
+  <rect x="0" y="1251.4285714285716" width="1200" height="125.28571428571429" fill="#141c1c" opacity="0.75"/>
+  <rect x="0" y="1375.7142857142858" width="1200" height="125.28571428571429" fill="#1e2c2a" opacity="0.55"/>
+  
+    <path d="M0 650 C 240 590, 420 680, 660 640 S 1020 600, 1200 654 L 1200 1500 L 0 1500 Z" fill="#1e2c2a"/>
+    <path d="M0 700 C 300 650, 600 720, 900 670 S 1200 710, 1200 690 L 1200 1500 L 0 1500 Z" fill="#141c1c" opacity="0.55"/>
+  
+  
+  
+  <rect x="24" y="24" width="1152" height="1452" fill="none" stroke="#b8c4a0" stroke-opacity="0.35" stroke-dasharray="10 8"/>
+  <g transform="rotate(-18 600 750)">
+    <text x="600" y="750" text-anchor="middle" fill="#b8c4a0" fill-opacity="0.28" font-family="Georgia, serif" font-size="133" letter-spacing="8">PLACEHOLDER</text>
+  </g>
+  <rect x="0" y="1428" width="1200" height="72" fill="#0c0d0f" fill-opacity="0.72"/>
+  <text x="32" y="1460" fill="#ece8e1" font-family="system-ui, sans-serif" font-size="22">Aerial placeholder 02</text>
+  <text x="32" y="1484" fill="#7a9a90" font-family="system-ui, sans-serif" font-size="14">Generated placeholder — not a photograph</text>
+</svg>
