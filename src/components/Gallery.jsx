@@ -113,7 +113,7 @@ export default function Gallery({ onOpenPanorama }) {
                   <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
                   <span className="gallery-caption">
                     <span className="gallery-title">{item.title}</span>
-                    <span className="gallery-category">View 360° on SkyPixel</span>
+                    <span className="gallery-category gallery-sky-link">View 360° on SkyPixel</span>
                   </span>
                 </a>
               ) : (
