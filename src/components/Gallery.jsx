@@ -3,6 +3,7 @@ import { categories, photos } from '../data/photos.js'
 import { canViewPanorama, panoramas } from '../data/panoramas.js'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 import { categoryLabel, localizedField } from '../i18n/translations.js'
+import { site } from '../data/site.js'
 import { panoramaUrl, photoUrl } from '../utils/photoUrl.js'
 import Lightbox from './Lightbox.jsx'
 
@@ -140,6 +141,17 @@ export default function Gallery({ onOpenPanorama }) {
           ))}
         </ul>
       )}
+
+      <p className="gallery-album">
+        <a
+          className="button button-primary"
+          href={site.links.lightroom}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t('lightroomAlbum')}
+        </a>
+      </p>
 
       {lightboxIndex !== null && lightboxPhotos[lightboxIndex] ? (
         <Lightbox
