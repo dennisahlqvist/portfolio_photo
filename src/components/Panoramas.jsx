@@ -1,32 +1,35 @@
 import { canViewPanorama, panoramas } from '../data/panoramas.js'
+import { useLanguage } from '../i18n/LanguageContext.jsx'
+import { formatPanoramaDate, localizedField } from '../i18n/translations.js'
 import { panoramaUrl } from '../utils/photoUrl.js'
 
 export default function Panoramas({ onOpen }) {
+  const { lang, t } = useLanguage()
+
   return (
     <section className="section section-alt" id="panoramas" aria-labelledby="panoramas-heading">
       <div className="section-heading">
-        <p className="eyebrow">360°</p>
-        <h2 id="panoramas-heading">Panoramas</h2>
-        <p className="section-lead">
-          360° panoramas from Åland. Each card opens the original panorama on SkyPixel.
-        </p>
+        <p className="eyebrow">{t('panoramasEyebrow')}</p>
+        <h2 id="panoramas-heading">{t('panoramasTitle')}</h2>
+        <p className="section-lead">{t('panoramasLead')}</p>
       </div>
 
       <ul className="pano-grid">
         {panoramas.map((panorama) => {
           const viewable = canViewPanorama(panorama)
           const viewIndex = panoramas.filter(canViewPanorama).findIndex((item) => item.id === panorama.id)
+          const title = localizedField(panorama, 'title', lang)
           const body = (
             <>
               <img
                 src={panoramaUrl(panorama.preview)}
-                alt={panorama.alt}
+                alt={localizedField(panorama, 'alt', lang) || panorama.alt}
                 loading="lazy"
               />
               <span className="pano-card-copy">
                 <span>
-                  <span className="gallery-title">{panorama.title}</span>
-                  <span className="pano-date">{panorama.dateLabel}</span>
+                  <span className="gallery-title">{title}</span>
+                  <span className="pano-date">{formatPanoramaDate(panorama, lang)}</span>
                 </span>
                 <span className="gallery-category">
                   {viewable ? '360°' : 'SkyPixel'}
@@ -42,7 +45,7 @@ export default function Panoramas({ onOpen }) {
                   type="button"
                   className="pano-card"
                   onClick={() => onOpen(viewIndex)}
-                  aria-label={`Open ${panorama.title} in the panorama viewer`}
+                  aria-label={t('openPanorama', { title })}
                 >
                   {body}
                 </button>
@@ -51,10 +54,10 @@ export default function Panoramas({ onOpen }) {
                   className="pano-card"
                   href={panorama.skyPixelUrl}
                   rel="noreferrer"
-                  aria-label={`View 360° on SkyPixel: ${panorama.title}`}
+                  aria-label={t('viewSkyPixelNamed', { title })}
                 >
                   {body}
-                  <span className="pano-link-label">View 360° on SkyPixel</span>
+                  <span className="pano-link-label">{t('viewSkyPixel')}</span>
                 </a>
               )}
             </li>

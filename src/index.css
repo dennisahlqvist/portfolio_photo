@@ -119,9 +119,39 @@ a:hover {
   font-size: 1.15rem;
 }
 
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .site-nav {
   display: flex;
   gap: 1.15rem;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.lang-button {
+  min-width: 2.4rem;
+  min-height: 2.2rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lang-button.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a140e;
 }
 
 .site-nav a {
@@ -782,8 +812,13 @@ a.pano-card {
     padding-bottom: 0.7rem;
   }
 
-  .site-nav {
+  .header-tools {
     width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .site-nav {
     justify-content: flex-start;
     flex-wrap: wrap;
     gap: 0.75rem 1rem;

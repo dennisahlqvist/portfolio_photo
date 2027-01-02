@@ -1,41 +1,41 @@
 import { site } from '../data/site.js'
-
-const contacts = [
-  {
-    label: 'Instagram',
-    href: site.links.instagram,
-    detail: 'd.ahlqvist',
-    note: 'Photographs and a direct way to get in touch',
-  },
-  {
-    label: 'LinkedIn',
-    href: site.links.linkedin,
-    detail: 'dennis-ahlqvist',
-    note: 'Professional profile and messages',
-  },
-  {
-    label: 'SkyPixel',
-    href: site.links.skypixel,
-    detail: 'djiuser-twfcuhqtj7lw',
-    note: 'Drone photos and 360° panoramas',
-  },
-  {
-    label: 'GitHub',
-    href: site.links.github,
-    detail: 'dennisahlqvist',
-    note: 'Code and other projects',
-  },
-]
+import { useLanguage } from '../i18n/LanguageContext.jsx'
 
 export default function Contact() {
+  const { t } = useLanguage()
+  const contacts = [
+    {
+      label: 'Instagram',
+      href: site.links.instagram,
+      detail: 'd.ahlqvist',
+      note: t('contactInstagram'),
+    },
+    {
+      label: 'LinkedIn',
+      href: site.links.linkedin,
+      detail: 'dennis-ahlqvist',
+      note: t('contactLinkedin'),
+    },
+    {
+      label: 'SkyPixel',
+      href: site.links.skypixel,
+      detail: 'djiuser-twfcuhqtj7lw',
+      note: t('contactSkyPixel'),
+    },
+    {
+      label: 'GitHub',
+      href: site.links.github,
+      detail: 'dennisahlqvist',
+      note: t('contactGithub'),
+    },
+  ]
+
   return (
     <section className="section" id="contact" aria-labelledby="contact-heading">
       <div className="section-heading">
-        <p className="eyebrow">Contact</p>
-        <h2 id="contact-heading">Get in touch</h2>
-        <p className="section-lead">
-          Reach out on Instagram or LinkedIn. GitHub is listed for other projects.
-        </p>
+        <p className="eyebrow">{t('contactEyebrow')}</p>
+        <h2 id="contact-heading">{t('contactTitle')}</h2>
+        <p className="section-lead">{t('contactLead')}</p>
       </div>
 
       <ul className="contact-grid">

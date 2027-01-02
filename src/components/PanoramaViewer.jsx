@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import 'pannellum/build/pannellum.css'
 import 'pannellum/build/pannellum.js'
+import { useLanguage } from '../i18n/LanguageContext.jsx'
+import { localizedField } from '../i18n/translations.js'
 import { panoramaUrl } from '../utils/photoUrl.js'
 
 function pannellumApi() {
@@ -10,10 +12,10 @@ function pannellumApi() {
 function equirectangularSrc(panorama) {
   if (panorama.url) return panorama.url
   if (panorama.file) return panoramaUrl(panorama.file)
-  throw new Error('No panorama image is configured')
+  throw new Error('missing-image')
 }
 
-async function buildConfig(panorama) {
+async function buildConfig(panorama, t, title) {
   if (panorama.type === 'equirectangular') {
     return {
       type: 'equirectangular',
@@ -24,13 +26,13 @@ async function buildConfig(panorama) {
       crossOrigin: 'anonymous',
       haov: panorama.haov ?? 360,
       vaov: panorama.vaov ?? 180,
-      title: panorama.title,
+      title,
     }
   }
 
   if (panorama.type === 'cubemap') {
     if (!Array.isArray(panorama.cubeMap) || panorama.cubeMap.length !== 6) {
-      throw new Error('Cubemap panoramas need six face URLs')
+      throw new Error(t('panoramaCubemapError'))
     }
     return {
       type: 'cubemap',
@@ -39,7 +41,7 @@ async function buildConfig(panorama) {
       showControls: true,
       compass: true,
       crossOrigin: 'anonymous',
-      title: panorama.title,
+      title,
     }
   }
 
@@ -47,14 +49,14 @@ async function buildConfig(panorama) {
     const configUrl = panoramaUrl(`${panorama.path}/config.json`)
     const response = await fetch(configUrl)
     if (!response.ok) {
-      throw new Error(`Could not load ${configUrl}`)
+      throw new Error(t('panoramaConfigError', { url: configUrl }))
     }
     const config = await response.json()
     return {
       ...config,
       autoLoad: true,
       showControls: true,
-      title: panorama.title,
+      title,
       multiRes: {
         ...config.multiRes,
         basePath: panoramaUrl(panorama.path),
@@ -62,13 +64,15 @@ async function buildConfig(panorama) {
     }
   }
 
-  throw new Error(`Unknown panorama type: ${panorama.type}`)
+  throw new Error(t('panoramaUnknownType', { type: panorama.type }))
 }
 
 export default function PanoramaViewer({ panorama }) {
   const containerRef = useRef(null)
   const viewerRef = useRef(null)
   const [error, setError] = useState('')
+  const { lang, t } = useLanguage()
+  const title = localizedField(panorama, 'title', lang)
 
   useEffect(() => {
     let cancelled = false
@@ -77,16 +81,22 @@ export default function PanoramaViewer({ panorama }) {
     async function mount() {
       if (!containerRef.current || !panorama) return
       try {
-        const config = await buildConfig(panorama)
+        const config = await buildConfig(panorama, t, title)
         if (cancelled || !containerRef.current) return
         const api = pannellumApi()
         if (!api?.viewer) {
-          throw new Error('Pannellum failed to load')
+          throw new Error(t('pannellumMissing'))
         }
         viewerRef.current = api.viewer(containerRef.current, config)
       } catch (err) {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'Could not open this panorama')
+          const message =
+            err instanceof Error && err.message === 'missing-image'
+              ? t('panoramaMissingImage')
+              : err instanceof Error
+                ? err.message
+                : t('panoramaLoadError')
+          setError(message)
         }
       }
     }
@@ -100,7 +110,7 @@ export default function PanoramaViewer({ panorama }) {
         viewerRef.current = null
       }
     }
-  }, [panorama])
+  }, [panorama, t, title])
 
   return (
     <div className="panorama-viewer-wrap">
@@ -108,17 +118,17 @@ export default function PanoramaViewer({ panorama }) {
         ref={containerRef}
         className="panorama-viewer"
         role="img"
-        aria-label={panorama.alt || panorama.title}
+        aria-label={localizedField(panorama, 'alt', lang) || title}
       />
       {error ? (
         <p className="viewer-error" role="alert">
           {error}.{' '}
           {panorama.skyPixelUrl ? (
             <a href={panorama.skyPixelUrl} rel="noreferrer">
-              View 360° on SkyPixel
+              {t('viewSkyPixel')}
             </a>
           ) : (
-            'Check that the panorama files are in place.'
+            t('panoramaViewerFallback')
           )}
         </p>
       ) : null}
