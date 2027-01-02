@@ -428,6 +428,10 @@ h3 {
   color: var(--muted);
 }
 
+.gallery-album {
+  margin: 1.5rem 0 0;
+}
+
 .lightbox {
   position: fixed;
   inset: 0;
